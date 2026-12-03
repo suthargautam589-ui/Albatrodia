@@ -20,15 +20,14 @@ jobs:
       - name: Create Android Project Structure
         run: |
           flutter create . --project-name albertorio_chatting --org com.albertorio.chat
-          sed -i 's/minSdk = flutter.minSdkVersion/minSdk = 21/g' android/app/build.gradle || true
-          sed -i 's/minSdkVersion flutter.minSdkVersion/minSdkVersion 21/g' android/app/build.gradle || true
+          sed -i 's/Albertorio_chatting/Albertorio Chatting/g' android/app/src/main/AndroidManifest.xml || true
+          sed -i 's/albertorio_chatting/Albertorio Chatting/g' android/app/src/main/AndroidManifest.xml || true
       - name: Install Packages
         run: flutter pub get
-      - name: Build Release APK
-        run: flutter build apk --release
+      - name: Build APK
+        run: flutter build apk --debug
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Albertorio-Chatting-APK
-          path: build/app/outputs/flutter-apk/app-release.apk
-
+          path: build/app/outputs/flutter-apk/app-debug.apk
